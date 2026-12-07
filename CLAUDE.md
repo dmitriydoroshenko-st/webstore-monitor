@@ -55,6 +55,7 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 ## Ссылки
 
 - Реестр шопов (Claude Sheet): https://claude.ai/artifact/ESMVE12TtibXwo9Rz175cp
+- GitHub (приватный): https://github.com/dmitriydoroshenko-st/webstore-monitor
 - Лента Playliner по тегу: https://app.sensortower.com/playliner#feed/all/sort=date&v=1&gl=on&t=1056
 
 ## Статус реестра (07.12.2026)
@@ -85,4 +86,4 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 ## Журнал
 
 - 07.12.2026 — Разобрали задачу. Выгрузили 361 статью Playliner (тег 1056) → 144 игры, реестр в Sheet.
-  Нашли адреса для части топ-20. Нашли поле «Webshops» в AppMagic. Завели эту папку и локальный git-репозиторий (ветка main, удалённого пока нет).
+  Нашли адреса для части топ-20. Нашли поле «Webshops» в AppMagic. Завели эту папку и git-репозиторий, запушили на GitHub (dmitriydoroshenko-st/webstore-monitor, ветка main).
