@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Секреты: прокси, тестовые аккаунты, токены
+.env
+.env.*
+secrets/
+*credentials*
+
+# Результаты обхода (снимки, скриншоты) — объёмные, не храним в git
+snapshots/
+screenshots/
+*.log
+
+# Системное
+.DS_Store
+Thumbs.db
+desktop.ini
