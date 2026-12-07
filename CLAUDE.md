@@ -60,17 +60,28 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 
 ## Статус реестра (07.12.2026)
 
-Адреса для топ-20 игр. Ни один ещё не открыт и не проверен.
-- Есть источник (7): Coin Master — shop.coinmaster.com (сторонний гайд); Match Masters —
-  store.matchmasters.com; Board Kings и Solitaire Grand Harvest — shop.playtika.com (общий магазин
-  Playtika); Monopoly Bingo — monopolybingogame.com; Yahtzee — playyahtzee.com (скриншот);
-  Sherlock — store.g5.com (текст статьи).
-- Вероятные (2): Huuuge — shop.huuugecasino.com (на скриншоте «…hop.»); Hidden City — store.g5.com
-  (догадка: тоже G5).
-- Неполный (1): Alice's Dream — «…rgeland.solotopiax.com».
-- Шоп есть, адрес не найден: June's Journey, Disney Solitaire (запущен 18.11.2026), Lightning Link,
-  Royal Match (royalmatch.com/play — не проверено).
+Адреса топ-20 проверены вручную (Дмитрий открывал в Chrome, итог в Sheet и `data/webshops.csv`, колонка «Адрес вебшопа»).
+- **Подтверждено (8 + WSOP):** Coin Master — shop.coinmaster.com; Match Masters — matchmasters.com;
+  Board Kings (и WSOP, Pirate Kings) — shop.playtika.com; Monopoly Bingo — monopolybingogame.com/en-us/catalog/main;
+  Yahtzee — playyahtzee.com; Hidden City и Sherlock — store.g5.com; Huuuge — webstore.huuugecasino.com/vip.
+- **Отпали (2):** Solitaire Grand Harvest (в магазине Playtika его нет); Royal Match (royalmatch.com/play ведёт в App Store).
+- **Шоп есть, адрес не найден:** June's Journey, Disney Solitaire (запущен 18.11.2026), Lightning Link.
+- **Не найдено ничего:** Jackpot World, Cash Tornado, Word Connect, Cooking Madness, Screw Jam. Alice's Dream — адрес обрезан.
 - Clockmaker: магазин в браузерной версии игры, отдельного шопа нет.
+
+### Что выяснили при проверке (важно для архитектуры)
+- **Почти везде офферы видны только после входа.** Без входа: Playtika — Hot Deals; Monopoly Bingo — бесплатный подарок;
+  Huuuge — способы оплаты. Остальные — ничего. **Боту нужны тестовые аккаунты**, это главный вопрос к Алене.
+- **Способы входа разные:** Facebook (Coin Master, Huuuge, Yahtzee), Scopely ID (Yahtzee), Apple / приложение (Huuuge),
+  **QR-код с телефона с игрой (G5) — сложнее всего автоматизировать.** У Coin Master клуб доступен только с 210-й деревни.
+- **Страны:** у Playtika есть выбор страны (флаг), у Monopoly Bingo локаль в адресе (`/en-us/`), G5 сам подстраивает язык.
+  Зависят ли цены от IP — не проверяли.
+- **Платформа видна по перенаправлениям:** Huuuge → utm `appcharge_...` → Appcharge. Бот может определять платформу сам
+  (адреса перенаправлений, скрипты на странице).
+- Общие шопы издателей: Playtika (Board Kings, WSOP, Pirate Kings), G5 (Hidden City, Sherlock, Jewels of Rome…),
+  порталы Scopely похожи друг на друга — один сценарий входа на несколько игр.
+- **Ограничение среды:** встроенный браузер Claude не открывает сайты шопов (политика организации), а открывать их в Chrome
+  пользователя в обход этой политики нельзя. Проверка — вручную или после того, как IT разрешит домены.
 
 ## Открытые вопросы к Алене
 
@@ -78,12 +89,15 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 
 ## Что дальше
 
-1. Открыть 10 найденных адресов в браузере, отметить в реестре «проверено», платформу и нужен ли логин.
+1. Отправить Алене вопросы из `notes/questions-for-alena.md` — особенно про тестовые аккаунты (без них бот почти ничего не видит).
 2. Спросить про данные «Webshops» в AppMagic.
-3. Получить ответы Алены (страны, приоритетные изменения, аккаунты, формат результата).
-4. Выбрать 5 игр для пилота.
+3. Спросить IT, можно ли разрешить домены шопов для Claude и для будущего бота.
+4. Проверить, меняются ли цены и валюта при смене страны (Playtika — флаг, Monopoly Bingo — `/de-de/`).
+5. Выбрать 5 игр для пилота. Кандидаты: Board Kings (Playtika, офферы видны без входа), Monopoly Bingo, Huuuge, Yahtzee, Coin Master.
 
 ## Журнал
 
 - 07.12.2026 — Разобрали задачу. Выгрузили 361 статью Playliner (тег 1056) → 144 игры, реестр в Sheet.
   Нашли адреса для части топ-20. Нашли поле «Webshops» в AppMagic. Завели эту папку и git-репозиторий, запушили на GitHub (dmitriydoroshenko-st/webstore-monitor, ветка main).
+- 07.12.2026 — Проверили вручную адреса топ-20: 8 подтверждено, 2 отпали. Выяснили, что офферы почти везде за входом;
+  нашли платформу Appcharge у Huuuge. Встроенный браузер Claude не пускает на шопы (политика организации).
