@@ -109,6 +109,12 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 
 ## Что дальше
 
+0. **✅ Пришли тестовые аккаунты (08.12.2026, Dima Prymak, Slack DM)** — 3 аккаунта Facebook, логины/пароли в `.env` (FB1–FB3):
+   FB1 — Monopoly Bingo, Monopoly Go; FB2 — Lightning Link, DoubleDown, Monopoly Go; FB3 — Zynga Poker. Один ФБ на все игры не получится.
+   Для входа нужен **facebook.com в allowlist** (проверить) и, вероятно, код по SMS/подтверждение на телефоне — Dima Prymak.
+   Адреса шопов Lightning Link и DoubleDown пока не найдены — спросить у Dima.
+   **Проверка 08.12.2026 (Claude in Chrome):** facebook.com открывается. **Monopoly Bingo — входа через ФБ нет**, только поле **User ID** (из меню игры) → нужен User ID от Dima, а не ФБ.
+   **Monopoly GO** (monopolygo.com, разделы Home / News / Reward Codes) — кнопка «Sign in with Facebook» ведёт на facebook.com/login.php; вход через защищённую карточку не состоялся — Дмитрий входит сам на странице.
 1. **Ждём ответа Алены** на сообщение `notes/message-to-alena-2026-12-07.md` (аккаунты для 5 игр и страны).
    Если Дмитрий ещё не отправил — напомнить. Если таблицу надо показать Алене — Дмитрий открывает доступ к Sheet.
 1а. Подготовили второе сообщение Алене — список найденных сторов (48 игр, 35 сайтов) и проблема с доступом Claude к шопам (`notes/message-to-alena-2026-12-08.md`).
@@ -147,3 +153,4 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 - 08.12.2026 — Mateusz Powałowski ответил, что добавил 5 доменов в белый список. Проверили во встроенном браузере Claude и в Claude in Chrome — все 5 всё ещё заблокированы политикой организации. Подготовили ответ Mateusz. Дмитрий отправил ответ в тред.
 - 08.12.2026 — Mateusz исправил настройку allowlist. 4 из 5 доменов открываются во встроенном браузере; store.pokemongo.com — 403 от сайта. Zynga Store — вход по QR-коду, как у G5.
 - 08.12.2026 — Повторно проверили в Claude in Chrome: 4 домена открываются, store.pokemongo.com — 403 и там (вероятно, гео по IP).
+- 08.12.2026 — Dima Prymak прислал 3 тестовых аккаунта Facebook (Monopoly Bingo/Go, Lightning Link, DoubleDown, Zynga Poker). Сохранили в `.env`.
