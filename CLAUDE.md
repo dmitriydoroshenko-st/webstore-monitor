@@ -29,6 +29,8 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 - Пилот — на топе игр по числу статей за последние месяцы, не на всех 144.
 - **Этап 1 (тестовый): результат — просто ответ в чате** (без Slack и черновиков статей). Решение Дмитрия, 07.12.2026.
 - Вопрос про данные «Webshops» в AppMagic отложен до окончания тестового этапа.
+- **Тестовый набор — 5 шопов из запроса Алены на allowlist** (решение Дмитрия, 08.12.2026): store.zynga.com (Zynga Poker), store.pokemongo.com,
+  monopolygo.com, monopolybingogame.com, webstore.huuugecasino.com. Lightning Link и DoubleDown в тест не входят.
 - На пилоте бот сообщает **все** изменения; что важно, а что шум — решаем по первым отчётам вместе с Аленой (вопрос о приоритетах заранее не задаём).
 
 ## Архитектура (черновик)
@@ -115,10 +117,19 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
    Адреса шопов Lightning Link и DoubleDown пока не найдены — спросить у Dima.
    **Проверка 08.12.2026 (Claude in Chrome):** facebook.com открывается. **Monopoly Bingo — входа через ФБ нет**, только поле **User ID** (из меню игры) → нужен User ID от Dima, а не ФБ.
    **Monopoly GO** (monopolygo.com, разделы Home / News / Reward Codes) — кнопка «Sign in with Facebook» ведёт на facebook.com/login.php; вход через защищённую карточку не состоялся — Дмитрий входит сам на странице.
+   **Zynga Poker** (store.zynga.com) — на сайте только QR-код («Scan the QR code with the device you use to play the game»), входа через ФБ нет → нужен телефон с Zynga Poker, где вошли через FB3 (Dima сканирует QR).
+   **DoubleDown** — по Playliner магазин в браузерной версии игры (doubledowncasino.com, оплата через Xsolla); домен **заблокирован политикой** в Claude in Chrome — добавить в запрос на allowlist.
+   **Lightning Link** — адрес шопа так и не найден (веб-поиск 08.12.2026 ничего не дал) — спросить у Dima.
+   **Monopoly GO, вход FB1:** пароль принят (аккаунт «Joy Fince»), но Facebook требует подтверждение на другом устройстве (телефон Dima, «нажми 65») или SMS — отложили.
+   **✅ Monopoly Bingo — вошли по User ID (08.12.2026).** После входа виден весь магазин: клуб лояльности The Capital Club (очки за покупки), ежедневный подарок,
+   3 First Time Offers (−20/30/50%), 4 Web Exclusive Offers (Capital Club), 9 пакетов Cash и 8 пакетов Gems. **Цены в гривнах при `/en-us/` в адресе → валюта по IP, не по локали.**
+   Каталог — в HTML страницы (Next.js), отдельного API нет (только `/api/loyalty/*`). Вход сохраняется после перезагрузки. Первый снимок — `snapshots/monopoly-bingo/2026-12-08_UA.json`.
+   Бот только смотрит: «Claim» и покупки не нажимать.
+   **Все проблемы собраны в одно сообщение Dima** — `notes/message-to-dima-2026-12-08.md`. **Dima ответил (08.12.2026 15:37): User ID для Monopoly Bingo прислал, для Huuuge — аккаунт FB2.** Всё в `.env`. Monopoly GO (подтверждение входа) и Zynga Poker (QR) — ещё не обсуждали. DoubleDown — добавить в запрос на allowlist.
 1. **Ждём ответа Алены** на сообщение `notes/message-to-alena-2026-12-07.md` (аккаунты для 5 игр и страны).
    Если Дмитрий ещё не отправил — напомнить. Если таблицу надо показать Алене — Дмитрий открывает доступ к Sheet.
 1а. Подготовили второе сообщение Алене — список найденных сторов (48 игр, 35 сайтов) и проблема с доступом Claude к шопам (`notes/message-to-alena-2026-12-08.md`).
-2. Предварительный набор для тестовой версии: Board Kings, Monopoly Bingo, Huuuge, Yahtzee, Coin Master
+2. ~~Предварительный набор для тестовой версии:~~ (заменён 08.12.2026 — тестовый набор = 5 доменов Алены, см. «Решения») Board Kings, Monopoly Bingo, Huuuge, Yahtzee, Coin Master
    **+ Pokémon GO** (контрольная игра без входа, предложил Станислав Минасов 07.12.2026). Игры без аккаунтов заменить другими из подтверждённых.
 3. Пока ждём ответа — можно начинать с **Pokémon GO** (store.pokemongo.com, каталог целиком без входа) и **Board Kings** (shop.playtika.com, Hot Deals без входа).
    Но встроенный браузер Claude шопы не открывает — сначала решить, где запускать бота
@@ -154,3 +165,5 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 - 08.12.2026 — Mateusz исправил настройку allowlist. 4 из 5 доменов открываются во встроенном браузере; store.pokemongo.com — 403 от сайта. Zynga Store — вход по QR-коду, как у G5.
 - 08.12.2026 — Повторно проверили в Claude in Chrome: 4 домена открываются, store.pokemongo.com — 403 и там (вероятно, гео по IP).
 - 08.12.2026 — Dima Prymak прислал 3 тестовых аккаунта Facebook (Monopoly Bingo/Go, Lightning Link, DoubleDown, Zynga Poker). Сохранили в `.env`.
+- 08.12.2026 — Проверили вход по аккаунтам Dima: напрямую через ФБ входит только Monopoly GO (нужно подтверждение на телефоне Dima); Bingo — User ID, Zynga Poker — QR, DoubleDown заблокирован, адреса Lightning Link нет. Сообщение Dima — `notes/message-to-dima-2026-12-08.md`.
+- 08.12.2026 — Dima прислал User ID для Monopoly Bingo и аккаунт для Huuuge (FB2). Вошли в Monopoly Bingo, сняли первый снимок каталога (UA, гривны — валюта по IP).
