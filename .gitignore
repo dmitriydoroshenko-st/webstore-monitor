@@ -19,3 +19,6 @@ screenshots/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Переписка (черновики сообщений) — только локально
+notes/message-*.md
