@@ -63,7 +63,11 @@ def diff(old, new, path, out):
         keys_old = [item_key(x, i) for i, x in enumerate(old)]
         keys_new = [item_key(x, i) for i, x in enumerate(new)]
         # Ключ по имени есть и он уникален → сопоставляем по нему, иначе по позиции.
-        if all(keys_old) and all(keys_new) and len(set(keys_old)) == len(old) and len(set(keys_new)) == len(new):
+        common = set(keys_old) & set(keys_new) - {None}
+        # Сопоставляем по имени, только если имена есть у всех, уникальны и хотя бы половина совпадает
+        # (иначе — переименование всего раздела, честнее сравнить по позициям).
+        if (all(keys_old) and all(keys_new) and len(set(keys_old)) == len(old)
+                and len(set(keys_new)) == len(new) and len(common) * 2 >= max(len(old), len(new))):
             mo = dict(zip(keys_old, old))
             mn = dict(zip(keys_new, new))
             for k in keys_new:
@@ -108,15 +112,34 @@ def report(old_path, new_path):
     head = f"### {game} — {old.get('date', Path(old_path).stem)} → {new.get('date', Path(new_path).stem)}"
     if not changes:
         return head + "\nИзменений нет."
-    lines = [head, f"Изменений: {len(changes)}"]
-    sign = {"added": "➕ Появилось", "removed": "➖ Пропало", "changed": "✏️ Изменилось"}
+    # Группируем изменения полей одного элемента (раздел → позиция → поле) в одну строку.
+    groups, order = {}, []
     for kind, p, a, b in changes:
-        if kind == "changed":
-            lines.append(f"- {sign[kind]}: {path_str(p)}: {fmt(a)} → {fmt(b)}")
-        elif kind == "added":
-            lines.append(f"- {sign[kind]}: {path_str(p)}: {fmt(b)}")
-        else:
-            lines.append(f"- {sign[kind]}: {path_str(p)}: {fmt(a)}")
+        key = tuple(p[:2]) if len(p) >= 3 else tuple(p)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append((kind, p, a, b))
+    lines = [head, f"Изменённых позиций: {len(order)} (полей: {len(changes)})"]
+    sign = {"added": "➕", "removed": "➖", "changed": "✏️"}
+    for key in order:
+        items = groups[key]
+        if len(items) == 1 and len(items[0][1]) == len(key):
+            kind, p, a, b = items[0]
+            word = {"added": "Появилось", "removed": "Пропало", "changed": "Изменилось"}[kind]
+            val = f"{fmt(a)} → {fmt(b)}" if kind == "changed" else fmt(b if kind == "added" else a)
+            lines.append(f"- {sign[kind]} {word}: {path_str(p)}: {val}")
+            continue
+        parts = []
+        for kind, p, a, b in items:
+            field = str(p[-1])
+            if kind == "changed":
+                parts.append(f"{field}: {fmt(a)} → {fmt(b)}")
+            elif kind == "added":
+                parts.append(f"+{field}: {fmt(b)}")
+            else:
+                parts.append(f"−{field} (было {fmt(a)})")
+        lines.append(f"- ✏️ {path_str(list(key))}: " + "; ".join(parts))
     return "\n".join(lines)
 
 
