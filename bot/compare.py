@@ -23,6 +23,8 @@ SECTION_NAMES = {
     "web_exclusive_offers": "Веб-эксклюзивные офферы", "cash_bundles": "Пакеты Cash",
     "gem_bundles": "Пакеты Gems", "loyalty": "Программа лояльности", "currency": "Валюта",
     "benefits_rewards_for_loyalty_points": "Награды за очки лояльности",
+    "featured_offers": "Офферы на главной", "daily_gift": "Ежедневный подарок", "offer_trail": "Цепочка офферов",
+    "chip_bundles": "Пакеты фишек", "webstore_bonuses": "Бонусы вебстора", "payment_methods_on_login_page": "Способы оплаты",
 }
 
 
