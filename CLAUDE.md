@@ -31,6 +31,8 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 - Вопрос про данные «Webshops» в AppMagic отложен до окончания тестового этапа.
 - **Тестовый набор — 5 шопов из запроса Алены на allowlist** (решение Дмитрия, 08.12.2026): store.zynga.com (Zynga Poker), store.pokemongo.com,
   monopolygo.com, monopolybingogame.com, webstore.huuugecasino.com. Lightning Link и DoubleDown в тест не входят.
+- **Один общий тестовый аккаунт на все игры** (решение 08.12.2026): Facebook FB2 (данные в `.env`). На нём уже Monopoly Bingo, Monopoly GO, Huuuge Casino;
+  Zynga Poker и Pokémon GO Dima Prymak добавит и отпишется. FB1 и FB3 больше не нужны. Значит, делаем один бот, а не бот на каждого тестировщика.
 - На пилоте бот сообщает **все** изменения; что важно, а что шум — решаем по первым отчётам вместе с Аленой (вопрос о приоритетах заранее не задаём).
 
 ## Архитектура (черновик)
@@ -125,6 +127,9 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
    3 First Time Offers (−20/30/50%), 4 Web Exclusive Offers (Capital Club), 9 пакетов Cash и 8 пакетов Gems. **Цены в гривнах при `/en-us/` в адресе → валюта по IP, не по локали.**
    Каталог — в HTML страницы (Next.js), отдельного API нет (только `/api/loyalty/*`). Вход сохраняется после перезагрузки. Первый снимок — `snapshots/monopoly-bingo/2026-12-08_UA.json`.
    Бот только смотрит: «Claim» и покупки не нажимать.
+   **Monopoly GO — вошли под FB2 (аккаунт «Lilit Bass», 08.12.2026)**: Дмитрий ввёл логин/пароль сам, подтверждение на телефоне не понадобилось, потом «Continue as Lilit».
+   Но на monopolygo.com **магазина нет**: только Home, Profile, Tycoon Stats, News, Album, Reward Codes. Веб-стор Monopoly GO — **Tycoon Club, только по приглашению** (по реестру);
+   этот игрок не приглашён → для теста Monopoly GO нужен игрок в Tycoon Club. Пароль FB2 Dima сменил 08.12.2026 17:09 (новый — в `.env`).
    **Все проблемы собраны в одно сообщение Dima** — `notes/message-to-dima-2026-12-08.md`. **Dima ответил (08.12.2026 15:37): User ID для Monopoly Bingo прислал, для Huuuge — аккаунт FB2.** Всё в `.env`. Monopoly GO (подтверждение входа) и Zynga Poker (QR) — ещё не обсуждали. DoubleDown — добавить в запрос на allowlist.
 1. **Ждём ответа Алены** на сообщение `notes/message-to-alena-2026-12-07.md` (аккаунты для 5 игр и страны).
    Если Дмитрий ещё не отправил — напомнить. Если таблицу надо показать Алене — Дмитрий открывает доступ к Sheet.
@@ -167,3 +172,5 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 - 08.12.2026 — Dima Prymak прислал 3 тестовых аккаунта Facebook (Monopoly Bingo/Go, Lightning Link, DoubleDown, Zynga Poker). Сохранили в `.env`.
 - 08.12.2026 — Проверили вход по аккаунтам Dima: напрямую через ФБ входит только Monopoly GO (нужно подтверждение на телефоне Dima); Bingo — User ID, Zynga Poker — QR, DoubleDown заблокирован, адреса Lightning Link нет. Сообщение Dima — `notes/message-to-dima-2026-12-08.md`.
 - 08.12.2026 — Dima прислал User ID для Monopoly Bingo и аккаунт для Huuuge (FB2). Вошли в Monopoly Bingo, сняли первый снимок каталога (UA, гривны — валюта по IP).
+- 08.12.2026 — Решили: один тестовый аккаунт (FB2) на все 5 игр; Dima добавит на него Zynga Poker и Pokémon GO.
+- 08.12.2026 — Вошли в Monopoly GO под FB2 (Lilit Bass). Магазина на сайте нет — Tycoon Club только по приглашению.
