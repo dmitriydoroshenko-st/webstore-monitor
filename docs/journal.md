@@ -46,3 +46,5 @@
 - 10.12.2026 — Подключили Surfshark (расширение Chrome, США). Pokémon GO открылся — первый снимок US без входа. Zynga Poker всё ещё заблокирован allowlist Claude.
 - 10.12.2026 — Через VPN сняли Monopoly Bingo и Huuuge как US (тот же аккаунт). Каталог Bingo как в UA; цены в UA ≈ 54 × USD (~на 20% дороже при курсе ~45). У Huuuge в US два новых оффера от 10.12 — проверить в UA.
 - 10.12.2026 — Решили: все снимки через Surfshark, включая UA (Kyiv). Стандарт съёмки — `docs/capture-procedure.md`, план прогона — `status.py --plan`.
+- 10.12.2026 — Повторная проверка Zynga Poker через Surfshark US: store.zyngapoker.com по-прежнему «blocked by your organization's policy» (allowlist Claude, VPN не влияет); store.zynga.com — только QR-коды, ссылок на шопы нет.
+- 10.12.2026 — Zynga Poker вручную через Surfshark US: магазин открывается без входа (пакеты и объёмы, без цен). Своего входа у сайта нет — QR расшифровали, внутри просто адрес магазина; входит только игра на телефоне. Вчерашний `zt=` не сработал; попросили у Dima свежую ссылку.

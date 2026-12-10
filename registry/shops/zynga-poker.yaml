@@ -1,16 +1,16 @@
 slug: zynga-poker
 game: Zynga Poker
 publisher: Zynga
-url: https://store.zyngapoker.com/   # store.zynga.com перенаправляет сюда
+url: https://store.zyngapoker.com/   # store.zynga.com — список игр с QR-кодами
 platform: unknown
-login: qr                 # QR с телефона, где запущена игра; открывает магазин на телефоне (ссылка с токеном zt=…)
-account: FB2
+login: qr                 # входа на сайте нет; входит только игра на телефоне (QR = адрес магазина, без кода). Сессия — токен zt= в ссылке
+account: FB2              # Lilit
 browser: chrome           # Claude in Chrome + Surfshark
-countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
+countries: [UA, US]       # всё через Surfshark (docs/capture-procedure.md)
 currency_by: unknown
 status: blocked
 in_test: true
 blockers:
-  - allowlist Claude (Sensor Tower Beta) — Mateusz добавлял 09.12 дважды, 10.12 всё ещё blocked by policy
-  - провайдер Vega в Украине блокирует домен — обходится VPN Surfshark (есть с 10.12)
-  - вход только через телефон Dima (QR → ссылка с токеном)
+  - allowlist Claude (Sensor Tower Beta) — store.zyngapoker.com «blocked by policy», ждём Mateusz
+  - вход только через игру на телефоне Dima; проверяем, работает ли на компьютере свежая ссылка с zt= (10.12)
+  - без входа цены не видны (только пакеты и объёмы)
