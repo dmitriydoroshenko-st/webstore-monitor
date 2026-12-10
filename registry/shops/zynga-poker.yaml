@@ -1,0 +1,16 @@
+slug: zynga-poker
+game: Zynga Poker
+publisher: Zynga
+url: https://store.zyngapoker.com/   # store.zynga.com перенаправляет сюда
+platform: unknown
+login: qr                 # QR с телефона, где запущена игра; открывает магазин на телефоне (ссылка с токеном zt=…)
+account: FB2
+browser: chrome
+countries: [UA]
+currency_by: unknown
+status: blocked
+in_test: true
+blockers:
+  - allowlist Claude (Sensor Tower Beta) — Mateusz добавлял 09.12 дважды, 10.12 всё ещё blocked by policy
+  - провайдер Vega в Украине блокирует домен (blocked.vegatele.com) — нужен VPN/прокси
+  - вход только через телефон Dima (QR → ссылка с токеном)

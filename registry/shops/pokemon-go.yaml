@@ -1,0 +1,14 @@
+slug: pokemon-go
+game: Pokémon GO
+publisher: Niantic / Scopely
+url: https://store.pokemongo.com/
+platform: unknown
+login: none               # каталог и цены видны без входа; после входа — Recommended For You, Daily Bundles, Reward Road
+account: FB2
+browser: chrome
+countries: [UA]
+currency_by: ip           # цены в «$» без кода, выбора страны нет
+status: blocked
+in_test: true
+blockers:
+  - сайт отдаёт 403 на украинский IP (из США через WebFetch открывался) — нужен VPN/прокси

@@ -1,0 +1,15 @@
+slug: huuuge
+game: Huuuge Casino
+publisher: Huuuge Games
+url: https://webstore.huuugecasino.com/
+platform: Appcharge (utm appcharge_ в перенаправлениях)
+login: facebook
+account: FB2              # Lilit Bass; под FB4 (Barry) сервер отвечал 403
+browser: chrome           # во встроенном браузере окно входа ФБ не возвращает результат
+countries: [UA]
+currency_by: ip
+status: active
+in_test: true
+blockers: []
+extra_pages: [/vip]       # Golden Ring — только для VIP
+do_not_click: [Claim, покупки]

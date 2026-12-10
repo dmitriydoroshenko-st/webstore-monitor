@@ -1,0 +1,14 @@
+slug: monopoly-go
+game: Monopoly GO
+publisher: Scopely
+url: https://www.monopolygo.com/shop
+platform: own
+login: facebook
+account: none             # нужен игрок в Tycoon Club; FB4 (Barry) удалён из .env 10.12 — спросить у Dima
+browser: chrome
+countries: [UA]
+currency_by: ip
+status: paused
+in_test: false
+blockers:
+  - у FB2 (Lilit) нет Tycoon Club — магазина нет, сайт перекидывает на News
