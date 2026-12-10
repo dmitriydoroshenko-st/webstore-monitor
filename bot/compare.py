@@ -9,13 +9,26 @@
   python3 bot/compare.py monopoly-bingo             # одна игра (все её страны)
   python3 bot/compare.py monopoly-bingo UA          # одна игра, одна страна
   python3 bot/compare.py old/catalog.json new/catalog.json
+  python3 bot/compare.py --all --save               # + записать reports/<дата>.md
+
+--save пишет дневной отчёт reports/<дата последнего снимка>.md: раздел «Итог» (заготовка — его
+дописывает человек/Claude: что реально изменилось, что шум) и «Подробно» (вывод этого скрипта).
+Если файл уже есть, «Итог» сохраняется, а «Подробно» перезаписывается.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:  # карточки шопов нужны только для списка «не сняты»
+    yaml = None
+
 ROOT = Path(__file__).resolve().parent.parent
 SNAP = ROOT / "snapshots"
+REPORTS = ROOT / "reports"
+DETAILS = "## Подробно (вывод compare.py)"
 
 # Названия полей позиции — общие для всех игр (см. bot/snapshot-format.md).
 FIELDS = {
@@ -141,25 +154,86 @@ def snapshots_of(game_dir, country=None):
     return out
 
 
-def main(args):
-    if len(args) == 2 and all(a.endswith(".json") for a in args):
-        print(report(*args))
-        return
+def run(args):
+    """Возвращает список (игра, страна, дата нового снимка или None, текст, есть_изменения)."""
     if not args or args[0] == "--all":
         games = sorted(p for p in SNAP.iterdir() if p.is_dir() and not p.name.startswith("_"))
         country = None
     else:
         games = [SNAP / args[0]]
         country = args[1] if len(args) > 1 else None
+    out = []
     for g in games:
         by_country = snapshots_of(g, country)
         if not by_country:
-            print(f"### {g.name}\nСнимков нет.\n")
+            out.append((g.name, None, None, f"### {g.name}\nСнимков нет.", False))
         for c, files in by_country.items():
+            date = files[-1].parent.name
             if len(files) < 2:
-                print(f"### {g.name} ({c})\nДля сравнения нужно минимум два снимка.\n")
+                out.append((g.name, c, date, f"### {g.name} ({c})\nДля сравнения нужно минимум два снимка.", False))
             else:
-                print(report(files[-2], files[-1]) + "\n")
+                text = report(files[-2], files[-1])
+                out.append((g.name, c, date, text, not text.endswith("Изменений нет.")))
+    return out
+
+
+def shops():
+    if yaml is None:
+        return []
+    return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "registry" / "shops").glob("*.yaml"))]
+
+
+def save(results):
+    dates = [r[2] for r in results if r[2]]
+    if not dates:
+        print("Нечего сохранять: снимков нет.")
+        return
+    day = max(dates)[:10]
+    names = {s["slug"]: s["game"] for s in shops()}
+    results = [(names.get(r[0], r[0]),) + tuple(r[1:]) for r in results]
+    today = [r for r in results if r[2] and r[2][:10] == day]
+    changed = [f"{r[0]} ({r[1]})" for r in today if r[4]]
+    same = [f"{r[0]} ({r[1]})" for r in today if not r[4] and "минимум два" not in r[3]]
+    first = [f"{r[0]} ({r[1]})" for r in today if "минимум два" in r[3]]
+    shot = {r[0] for r in today}
+    missed = []
+    for s in shops():
+        if s.get("game") not in shot and (s.get("in_test") or s.get("status") == "active"):
+            why = "; ".join(s.get("blockers") or []) or s.get("status", "")
+            missed.append(f"{s['game']} — {why[:90]}")
+    d = day.split("-")
+    path = REPORTS / f"{day}.md"
+    summary_auto = ["## Итог", "",
+                    "<!-- Пишет Claude после чтения раздела «Подробно»: что реально изменилось по каждой игре "
+                    "и стране, что — шум метода. Затем строка в docs/games/<игра>.md → История изменений. -->", "",
+                    f"- Есть изменения: {', '.join(changed) or '—'}",
+                    f"- Без изменений: {', '.join(same) or '—'}"]
+    if first:
+        summary_auto.append(f"- Первый снимок (сравнивать не с чем): {', '.join(first)}")
+    summary_auto.append(f"- Не сняты: {'; '.join(missed) or '—'}")
+    if path.exists():
+        old = path.read_text(encoding="utf-8")
+        head = old.split(DETAILS)[0].rstrip()
+    else:
+        head = "\n".join([f"# Вебшопы — {d[2]}.{d[1]}.{d[0]}", ""] + summary_auto)
+    body = "\n\n".join(r[3] for r in today)
+    REPORTS.mkdir(exist_ok=True)
+    path.write_text(head + "\n\n" + DETAILS + "\n\n" + body.replace("\n### ", "\n#### ").replace("### ", "#### ", 1) + "\n",
+                    encoding="utf-8")
+    print(f"Сохранено: {path.relative_to(ROOT)}")
+
+
+def main(args):
+    if len(args) == 2 and all(a.endswith(".json") for a in args):
+        print(report(*args))
+        return
+    do_save = "--save" in args
+    args = [a for a in args if a != "--save"]
+    results = run(args)
+    for r in results:
+        print(r[3] + "\n")
+    if do_save:
+        save(results)
 
 
 if __name__ == "__main__":

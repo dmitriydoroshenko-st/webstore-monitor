@@ -16,4 +16,4 @@
 
 ## История изменений
 - **08→09.12:** раздел GIFTS → VAULT, в меню Rewards; **все цены снижены на 4–9%**, появились зачёркнутые цены; пакеты переименованы (Big Wig → Big Wig Bundle, Mogul → Vault of Cash…), объёмы и очки клуба изменены. Оговорка: 08.12 не записывали названия офферов, пометка club_only 09.12 не видна в тексте.
-- **09→10.12:** новый First Time Offer **Renovation Celebration** (−50%, 1K Cash, ₴1 636.90); в меню вместо Vault/Rewards — **Executive Club**; пропали бейджи BEST VALUE / MOST POPULAR. Цены без изменений. Скидки «N% OFF», доп. предметы у Cash и ярлык WEB EXCLUSIVE — скорее всего, шум метода (раньше не записывали).
+- **09→10.12:** новый First Time Offer **Renovation Celebration** (−50%, 1K Cash, ₴1 636.90); в меню вместо Vault/Rewards — **Executive Club**; пропали бейджи BEST VALUE / MOST POPULAR. Цены без изменений. Скидки «N% OFF», доп. предметы у Cash и ярлык WEB EXCLUSIVE — скорее всего, шум метода (раньше не записывали). → `reports/2026-12-10.md`
