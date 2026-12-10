@@ -5,9 +5,10 @@ url: https://store.pokemongo.com/
 platform: unknown
 login: none               # каталог и цены видны без входа; после входа — Recommended For You, Daily Bundles, таинственные коробки
 account: FB2              # для персональных разделов; пока снимаем без входа
-browser: chrome           # Claude in Chrome + расширение Surfshark
-countries: [US]           # с украинского IP — 403; снимаем через VPN (Surfshark, США)
+browser: chrome           # Claude in Chrome + Surfshark
+countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
 currency_by: ip           # цены «9,99 $» без кода валюты, выбора страны нет
 status: active
 in_test: true
 blockers: []
+# UA напрямую — 403; через Surfshark Kyiv — проверить при первом прогоне 11.12

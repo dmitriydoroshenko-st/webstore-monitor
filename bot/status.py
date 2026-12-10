@@ -4,6 +4,7 @@
 Берёт карточки registry/shops/*.yaml и папки snapshots/<игра>/<страна>/<дата>/.
   python3 bot/status.py          # все шопы
   python3 bot/status.py --test   # только тестовый набор (in_test: true)
+  python3 bot/status.py --plan   # план съёмки по странам (порядок — docs/capture-procedure.md)
 """
 import sys
 from pathlib import Path
@@ -26,6 +27,26 @@ def last_snapshots(slug):
     return out
 
 
+CURRENCY = {"UA": "UAH (₴), Surfshark: Ukraine — Kyiv", "US": "USD ($), Surfshark: United States"}
+
+
+def plan(rows):
+    by_country = {}
+    for s in rows:
+        if s.get("status") != "active":
+            continue
+        for c in s.get("countries", []):
+            by_country.setdefault(c, []).append(s)
+    for c, shops in by_country.items():
+        print(f"## {c} — {CURRENCY.get(c, '?')}")
+        for i, s in enumerate(shops, 1):
+            extra = f"; доп. страницы: {', '.join(s['extra_pages'])}" if s.get("extra_pages") else ""
+            print(f"  {i}. {s['game']} — {s['url']} (вход: {s.get('login')}{extra})")
+    skipped = [s for s in rows if s.get("status") != "active"]
+    if skipped:
+        print("## Не снимаем: " + "; ".join(f"{s['game']} ({s.get('status')})" for s in skipped))
+
+
 def main(args):
     only_test = "--test" in args
     rows = []
@@ -36,6 +57,9 @@ def main(args):
         rows.append(s)
     order = list(STATUS)
     rows.sort(key=lambda s: (order.index(s.get("status", "candidate")), s["game"]))
+    if "--plan" in args:
+        plan(rows)
+        return
     for s in rows:
         snaps = last_snapshots(s["slug"])
         snap = ", ".join(f"{c}: {d} (всего {n})" for c, (d, n) in snaps.items()) or "снимков нет"

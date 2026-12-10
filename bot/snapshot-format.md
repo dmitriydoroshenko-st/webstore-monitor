@@ -12,7 +12,7 @@ snapshots/<игра>/<страна>/<дата>/
 ```
 
 - `<игра>` — slug: латиница, через дефис (`monopoly-bingo`, `huuuge`). Тот же slug будет в реестре и в отчётах.
-- `<страна>` — ISO-код страны, с IP которой снимали (`UA`, `US`, `DE`).
+- `<страна>` — ISO-код страны VPN, через которую снимали (`UA`, `US`). Порядок съёмки — `docs/capture-procedure.md`.
 - `<дата>` — `ГГГГ-ММ-ДД`. Если снимков за день несколько — `2026-12-10_2`.
 - Папка `snapshots/` не в git (решение Дмитрия 10.12.2026). Старые файлы до перехода — в `snapshots/_legacy/`.
 
@@ -25,6 +25,7 @@ snapshots/<игра>/<страна>/<дата>/
     "slug": "monopoly-bingo", "game": "Monopoly Bingo",
     "url": "https://…", "date": "2026-12-10", "country": "UA", "currency": "UAH",
     "account": "FB2 / ключ в .env (не сам секрет)",
+    "vpn": "Surfshark Kyiv",
     "method": "Claude in Chrome, полный innerText",
     "notes": ["что важно знать про этот снимок"]
   },

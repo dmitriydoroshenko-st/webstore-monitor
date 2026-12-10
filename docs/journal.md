@@ -44,3 +44,5 @@
 - 10.12.2026 — VPN — зона Dima Prymak. Дмитрий попросил VPN в Slack DM (9:05); детали на случай вопросов — `notes/outbox/2026-12/2026-12-10_dima.md`.
 - 10.12.2026 — Dima дал VPN Surfshark (вход по коду через Dima). Решили: расширение для Chrome; для UA-снимков VPN выключать. Ждём подключения — затем Pokémon GO и Zynga Poker.
 - 10.12.2026 — Подключили Surfshark (расширение Chrome, США). Pokémon GO открылся — первый снимок US без входа. Zynga Poker всё ещё заблокирован allowlist Claude.
+- 10.12.2026 — Через VPN сняли Monopoly Bingo и Huuuge как US (тот же аккаунт). Каталог Bingo как в UA; цены в UA ≈ 54 × USD (~на 20% дороже при курсе ~45). У Huuuge в US два новых оффера от 10.12 — проверить в UA.
+- 10.12.2026 — Решили: все снимки через Surfshark, включая UA (Kyiv). Стандарт съёмки — `docs/capture-procedure.md`, план прогона — `status.py --plan`.

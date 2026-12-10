@@ -5,8 +5,8 @@ url: https://store.zyngapoker.com/   # store.zynga.com перенаправля�
 platform: unknown
 login: qr                 # QR с телефона, где запущена игра; открывает магазин на телефоне (ссылка с токеном zt=…)
 account: FB2
-browser: chrome
-countries: [UA]
+browser: chrome           # Claude in Chrome + Surfshark
+countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
 currency_by: unknown
 status: blocked
 in_test: true

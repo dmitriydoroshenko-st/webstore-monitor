@@ -33,6 +33,7 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
   monopolygo.com, monopolybingogame.com, webstore.huuugecasino.com. Lightning Link и DoubleDown в тест не входят.
 - **Тестовый аккаунт — один: Facebook FB2 (Lilit Bass)** (решение Дмитрия 08–09.12.2026, данные в `.env`). Игры теста: Monopoly Bingo (вход по User ID, тоже в `.env`), Huuuge, Zynga Poker, Pokémon GO.
   Monopoly GO в тест не входит (у Lilit нет Tycoon Club; снимок под FB4 от 09.12 оставлен на будущее). FB1, FB3, FB4 удалены из `.env` 10.12.2026 — при необходимости спросить у Dima. Один бот, а не бот на каждого тестировщика.
+- **Все снимки — через VPN Surfshark, в том числе UA (сервер Kyiv)** (решение Дмитрия 10.12.2026); порядок — `docs/capture-procedure.md`.
 - На пилоте бот сообщает **все** изменения; что важно, а что шум — решаем по первым отчётам вместе с Аленой (вопрос о приоритетах заранее не задаём).
 
 ## Где что лежит
@@ -41,6 +42,7 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 |---|---|
 | Тестовые шопы: адрес, вход, аккаунт, статус, блокеры | `registry/shops/<игра>.yaml`, сводка — `python3 bot/status.py` |
 | Подробности и история изменений по игре | `docs/games/<игра>.md` |
+| **Стандарт съёмки** (по странам, через Surfshark) | `docs/capture-procedure.md`, план — `python3 bot/status.py --plan` |
 | Снимки (не в git) | `snapshots/<игра>/<страна>/<дата>/catalog.json` + `raw.txt`, формат — `bot/snapshot-format.md` |
 | Сравнение снимков | `python3 bot/compare.py --all` |
 | Дневные отчёты (в git) | `reports/<ГГГГ-ММ-ДД>.md`: «Итог» (пишет Claude) + «Подробно» (вывод compare.py) |
@@ -67,20 +69,20 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 ## Что дальше
 
 0. **Статус тестового набора — `python3 bot/status.py`** (карточки `registry/shops/<игра>.yaml`, подробности и история по игре — `docs/games/<игра>.md`).
-   На 10.12.2026: ✅ Monopoly Bingo (User ID), ✅ Huuuge (FB2, только Claude in Chrome); ✅ Pokémon GO (US, через VPN, без входа); ⛔ Zynga Poker (allowlist Claude + QR через Dima; провайдер обходится VPN); ⏸ Monopoly GO (вне теста, нужен Tycoon Club).
-   **VPN есть (10.12.2026): Surfshark, расширение в Chrome, вход через Dima Prymak** — дал Dima: Log in → Log in with another device → код (живёт ~5 мин) отправить Dima, он подтверждает. Расширение действует только на Chrome (Slack и пр. не трогает). **Для UA-снимков VPN выключать**, снимки через VPN — в папку своей страны (`US/` и т.п.).
+   На 10.12.2026: ✅ Monopoly Bingo (User ID; UA + US), ✅ Huuuge (FB2, только Claude in Chrome; UA + US); ✅ Pokémon GO (US, через VPN, без входа); ⛔ Zynga Poker (allowlist Claude + QR через Dima; провайдер обходится VPN); ⏸ Monopoly GO (вне теста, нужен Tycoon Club).
+   **VPN есть (10.12.2026): Surfshark, расширение в Chrome, вход через Dima Prymak** — дал Dima: Log in → Log in with another device → код (живёт ~5 мин) отправить Dima, он подтверждает. Расширение действует только на Chrome (Slack и пр. не трогает). Снимаем **всё через VPN**, страна снимка = страна VPN (UA — Kyiv). Страну переключает Дмитрий.
    **Ждём:** Mateusz — allowlist store.zyngapoker.com; Dima — решение по QR для Zynga и новые игровые аккаунты на одном ФБ (просили 09.12 для 5 тестовых игр, для Monopoly GO — с Tycoon Club).
    Вне теста, но всплывали: DoubleDown (doubledowncasino.com, магазин в браузерной игре, Xsolla, заблокирован политикой), Lightning Link (адрес шопа не найден — спросить Dima).
 0а. **Порядок дня съёмки** (вариант «В», решение Дмитрия 10.12.2026):
-   1) снять шопы → `snapshots/<игра>/<страна>/<дата>/catalog.json` + `raw.txt` (формат — `bot/snapshot-format.md`);
+   1) снять шопы по `docs/capture-procedure.md` (по странам, через Surfshark) → `snapshots/<игра>/<страна>/<дата>/catalog.json` + `raw.txt`;
    2) `python3 bot/compare.py --all --save` → `reports/<дата>.md` (заготовка «Итога» + «Подробно»; повторный запуск «Итог» не трогает);
    3) прочитать «Подробно», написать «Итог»: что реально изменилось по каждой игре и стране, что — шум метода;
    4) по каждой игре с изменениями — строка в `docs/games/<игра>.md` → «История изменений» со ссылкой на отчёт;
    5) «Итог» — ответом Дмитрию в чат (этап 1). Старые файлы снимков — `snapshots/_legacy/` (удалить, когда схема устоится).
-   **Следующий шаг: снять Monopoly Bingo и Huuuge 11.12.2026** по новому правилу (с `raw.txt`) — первое сравнение без шума метода. Результаты по играм — в `docs/games/`.
+   **Следующий шаг: 11.12.2026 первый прогон по стандарту** — UA (Surfshark Kyiv) и US: Bingo, Huuuge, Pokémon GO (проверить, пускает ли он IP Surfshark Kyiv). Первое сравнение без шума метода; у Huuuge выяснить, офферы от 10.12 — по времени или по стране. Результаты по играм — в `docs/games/`.
 
 1. **Алена.** Ждём ответа на `notes/outbox/2026-12/2026-12-07_alena.md` (аккаунты и страны); подготовлено второе — `2026-12-08_alena.md` (48 игр, 35 сайтов, проблема доступа Claude). Если Дмитрий не отправил — напомнить. Можно показать первые отчёты по Bingo и Huuuge.
 2. **Доступ.** 4 из 5 тестовых доменов открываются (история — `docs/allowlist.md`). Без ответа: Stefan Lynggaard — 39 доменов (08.12, #bt-ai-assistants-claude-and-llms); Mateusz — store.zyngapoker.com. Прочитать ответ FreshService по тикету Дмитрия.
-3. **Страны.** Проверить, меняются ли цены и валюта при смене страны (Playtika — флаг, Monopoly Bingo — `/de-de/`) — после появления VPN.
+3. **Страны.** UA/US: каталог Bingo одинаковый, цены UA ≈ на 20% выше (10.12). Какие ещё страны нужны — вопрос к Алене.
 4. **Где запускать бота** (Playwright локально у Дмитрия или в облаке) — решить после VPN и доступа.
 5. ~~Данные «Webshops» в AppMagic~~ — отложено до окончания тестового этапа.

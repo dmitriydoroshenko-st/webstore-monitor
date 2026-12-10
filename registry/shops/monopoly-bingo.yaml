@@ -5,9 +5,8 @@ url: https://www.monopolybingogame.com/en-us/catalog/main
 platform: own (Next.js, каталог в HTML; API только /api/loyalty/*)
 login: user_id            # вход по User ID из меню игры, не через Facebook
 account: MONOPOLY_BINGO_USER_ID   # ключ в .env
-browser: chrome           # Claude in Chrome
-countries: [UA]
-currency_by: ip           # /en-us/ в адресе, но цены в гривнах — валюта по IP
+browser: chrome           # Claude in Chrome + Surfshark
+countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
 status: active            # active | blocked | paused | candidate
 in_test: true
 blockers: []

@@ -5,9 +5,8 @@ url: https://webstore.huuugecasino.com/
 platform: Appcharge (utm appcharge_ в перенаправлениях)
 login: facebook
 account: FB2              # Lilit Bass; под FB4 (Barry) сервер отвечал 403
-browser: chrome           # во встроенном браузере окно входа ФБ не возвращает результат
-countries: [UA]
-currency_by: ip
+browser: chrome           # Claude in Chrome + Surfshark; во встроенном браузере вход ФБ не работает
+countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
 status: active
 in_test: true
 blockers: []
