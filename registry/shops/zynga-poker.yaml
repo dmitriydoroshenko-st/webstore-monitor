@@ -12,5 +12,5 @@ status: blocked
 in_test: true
 blockers:
   - allowlist Claude (Sensor Tower Beta) — Mateusz добавлял 09.12 дважды, 10.12 всё ещё blocked by policy
-  - провайдер Vega в Украине блокирует домен (blocked.vegatele.com) — нужен VPN/прокси
+  - провайдер Vega в Украине блокирует домен — обходится VPN Surfshark (есть с 10.12)
   - вход только через телефон Dima (QR → ссылка с токеном)
