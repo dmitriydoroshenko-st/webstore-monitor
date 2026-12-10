@@ -21,4 +21,4 @@ Thumbs.db
 desktop.ini
 
 # Переписка (черновики сообщений) — только локально
-notes/message-*.md
+notes/outbox/
