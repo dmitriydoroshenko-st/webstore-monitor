@@ -69,7 +69,7 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 ## Что дальше
 
 0. **Статус тестового набора — `python3 bot/status.py`** (карточки `registry/shops/<игра>.yaml`, подробности и история по игре — `docs/games/<игра>.md`).
-   На 10.12.2026: ✅ Monopoly Bingo (User ID; UA + US), ✅ Huuuge (FB2, только Claude in Chrome; UA + US); ✅ Pokémon GO (US, через VPN, без входа); ⛔ Zynga Poker (allowlist Claude; своего входа у сайта нет, вход через игру на телефоне не проверен; см. `docs/games/zynga-poker.md`); ⏸ Monopoly GO (вне теста, нужен Tycoon Club).
+   На 10.12.2026: ✅ Monopoly Bingo (User ID; UA + US), ✅ Huuuge (FB2, только Claude in Chrome; UA + US); ✅ Pokémon GO (US, через VPN, без входа); ⛔ Zynga Poker (allowlist Claude; вход — CONNECT на телефоне с игрой, цены только там, на компьютер не переносится; с телефона в Украине — через Частный DNS; см. `docs/games/zynga-poker.md`); ⏸ Monopoly GO (вне теста, нужен Tycoon Club).
    **VPN есть (10.12.2026): Surfshark, расширение в Chrome, вход через Dima Prymak** — дал Dima: Log in → Log in with another device → код (живёт ~5 мин) отправить Dima, он подтверждает. Расширение действует только на Chrome (Slack и пр. не трогает). Снимаем **всё через VPN**, страна снимка = страна VPN (UA — Kyiv). Страну переключает Дмитрий.
    **Ждём:** Mateusz — allowlist store.zyngapoker.com; Алёна — можно ли поручить авторам проверить, где отображаются магазины (10.12); Dima — новые игровые аккаунты на одном ФБ (просили 09.12 для 5 тестовых игр, для Monopoly GO — с Tycoon Club).
    Вне теста, но всплывали: DoubleDown (doubledowncasino.com, магазин в браузерной игре, Xsolla, заблокирован политикой), Lightning Link (адрес шопа не найден — спросить Dima).
