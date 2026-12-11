@@ -16,7 +16,5 @@
 - Страница Executive Club (`/en-us/categories/executive-club`) — VIP по приглашению, без покупок.
 
 ## История изменений
-- **08→09.12:** раздел GIFTS → VAULT, в меню Rewards; **все цены снижены на 4–9%**, появились зачёркнутые цены; пакеты переименованы (Big Wig → Big Wig Bundle, Mogul → Vault of Cash…), объёмы и очки клуба изменены. Оговорка: 08.12 не записывали названия офферов, пометка club_only 09.12 не видна в тексте.
-- **09→10.12:** новый First Time Offer **Renovation Celebration** (−50%, 1K Cash, ₴1 636.90); в меню вместо Vault/Rewards — **Executive Club**; пропали бейджи BEST VALUE / MOST POPULAR. Цены без изменений. Скидки «N% OFF», доп. предметы у Cash и ярлык WEB EXCLUSIVE — скорее всего, шум метода (раньше не записывали). → `reports/2026-12-10.md`
-- **10.12 (US):** первый снимок через VPN — состав как в UA, цены в долларах (Renovation Celebration $29.99, пакеты $1.94–459.99) → `reports/2026-12-10.md`.
-- **10→11.12 (UA, US):** без изменений (первый UA через Surfshark Kyiv). → `reports/2026-12-11.md`
+
+Ведётся локально, вне git: `reports/history/monopoly-bingo.md`.
