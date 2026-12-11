@@ -189,7 +189,7 @@ GAME_SUMMARY = "## Что изменилось"
 
 def save_game_reports(raw, day, names):
     """Для каждой игры с изменениями за день — заготовка reports/<день>/<игра>/report.md.
-    Раздел «Что изменилось» и вырезки карточек (в ту же папку) делает Claude; потом
+    Раздел «Что изменилось» и вырезки карточек (в подпапку images/) делает Claude; потом
     bot/render_report.py собирает готовый HTML для людей в «Reports for review/<день>/<Игра> <ДД.ММ.ГГГГ>.html». Готовую заготовку не трогает."""
     by_game = {}
     for slug, c, date, text, changed in raw:
@@ -202,11 +202,11 @@ def save_game_reports(raw, day, names):
         if path.exists():
             print(f"Уже есть, не трогаю: {path.relative_to(ROOT)}")
             continue
-        src.mkdir(parents=True, exist_ok=True)
+        (src / "images").mkdir(parents=True, exist_ok=True)
         game = names.get(slug, slug)
         head = "\n".join([f"# {game} — изменения {d[2]}.{d[1]}.{d[0]}", "",
                           "Общий отчёт дня — `summary.md` в папке дня.", "", GAME_SUMMARY, "",
-                          "<!-- Пишет Claude: по каждому изменению — текст (цены обеих стран) и картинка из этой папки "
+                          "<!-- Пишет Claude: по каждому изменению — текст (цены обеих стран) и картинка из подпапки images/ "
                           "(чёткая вырезка карточки «стало», при наличии — «было»; скриншоты снимков — snapshots/<игра>/<страна>/<дата>/screens/). "
                           "Подробный вывод compare.py сюда не копировать — он в summary.md. -->", ""])
         path.write_text(head.rstrip() + "\n", encoding="utf-8")

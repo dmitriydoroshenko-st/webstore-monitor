@@ -46,7 +46,7 @@ Playliner под тегом «Webstore and other D2C». Бот должен на
 | Снимки (не в git) | `snapshots/<игра>/<страна>/<дата>/catalog.json` + `raw.txt` + `screens/`, формат — `bot/snapshot-format.md` |
 | Сравнение снимков | `python3 bot/compare.py --all` |
 | Дневные отчёты (не в git) | папка дня `reports/<ГГГГ-ММ-ДД>/`: `summary.md` — «Итог» (пишет Claude) + «Подробно» (вывод compare.py) |
-| Отчёт по игре с картинками — только если есть изменения (не в git) | **`Reports for review/<ГГГГ-ММ-ДД>/<Игра> <ДД.ММ.ГГГГ>.html`** — папка для людей, только готовые отчёты по играм; исходники (report.md + вырезки) — `reports/<ГГГГ-ММ-ДД>/<игра>/`; собрать — `python3 bot/render_report.py <дата>` |
+| Отчёт по игре с картинками — только если есть изменения (не в git) | **`Reports for review/<ГГГГ-ММ-ДД>/<Игра> <ДД.ММ.ГГГГ>.html`** — папка для людей, только готовые отчёты по играм; исходники — `reports/<ГГГГ-ММ-ДД>/<игра>/report.md` + вырезки в `images/`; собрать — `python3 bot/render_report.py <дата>` |
 | История изменений по игре (не в git) | `reports/history/<игра>.md` |
 | Реестр 144 игр | Claude Sheet + `data/webshops.csv`, статус — `docs/registry.md` |
 | Архитектура бота (черновик) | `docs/architecture.md` |
