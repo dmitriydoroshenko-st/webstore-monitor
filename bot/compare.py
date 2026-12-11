@@ -54,25 +54,55 @@ def item_title(it, pos):
     return it.get("name") or it.get("label") or f"позиция {pos}"
 
 
+def _sig_levels(it):
+    """Признаки для сопоставления карточек без названия — от самого точного к грубому."""
+    amt = (it.get("unit"), it.get("amount")) if it.get("amount") is not None else None
+    cont = tuple(map(str, it.get("contents") or ())) or None
+    return [json.dumps(it, sort_keys=True, ensure_ascii=False),  # карточка не изменилась
+            amt and (amt, cont),                                     # та же награда и состав
+            amt,                                                     # та же главная награда
+            cont,                                                    # тот же состав
+            it.get("price")]                                         # та же цена
+
+
+def _pair_group(old, new, oi, nj, pair_of_new, used_old):
+    """Сопоставить карточки old[oi] и new[nj]: сначала по содержимому (_sig_levels), остаток — по порядку."""
+    for lvl in range(5):
+        for j in nj:
+            if j in pair_of_new:
+                continue
+            key = _sig_levels(new[j])[lvl]
+            if key is None:
+                continue
+            for i in oi:
+                if i not in used_old and _sig_levels(old[i])[lvl] == key:
+                    pair_of_new[j] = i
+                    used_old.add(i)
+                    break
+    rest = [i for i in oi if i not in used_old]
+    for j in nj:
+        if j not in pair_of_new and rest:
+            i = rest.pop(0)
+            pair_of_new[j] = i
+            used_old.add(i)
+
+
 def match_items(old, new):
-    """Пары (старый, новый, позиция). По названию — если названия есть у всех, уникальны
-    и хотя бы половина совпадает; иначе по порядку (переименовали всё или названий нет)."""
-    no = [it.get("name") for it in old]
-    nn = [it.get("name") for it in new]
-    common = set(no) & set(nn) - {None}
-    by_name = (all(no) and all(nn) and len(set(no)) == len(no) and len(set(nn)) == len(nn)
-               and len(common) * 2 >= max(len(old), len(new), 1))
-    pairs = []
-    if by_name:
-        mo = {it["name"]: it for it in old}
-        for i, it in enumerate(new, 1):
-            pairs.append((mo.get(it["name"]), it, i))
-        for i, it in enumerate(old, 1):
-            if it["name"] not in set(nn):
-                pairs.append((it, None, i))
-    else:
-        for i in range(max(len(old), len(new))):
-            pairs.append((old[i] if i < len(old) else None, new[i] if i < len(new) else None, i + 1))
+    """Пары (старый, новый, позиция).
+    Карточки с названием сопоставляются только с карточками того же названия; без названия — между собой.
+    Внутри группы — по содержимому (_sig_levels), остаток — по порядку.
+    Переименования не ищем: пропавшее название — «пропало», новое — «появилось» (решение Дмитрия 11.12.2026).
+    Позиция — номер карточки в новом снимке (для пропавших — в старом)."""
+    groups = {}
+    for i, it in enumerate(old):
+        groups.setdefault(it.get("name"), ([], []))[0].append(i)
+    for j, it in enumerate(new):
+        groups.setdefault(it.get("name"), ([], []))[1].append(j)
+    pair_of_new, used_old = {}, set()
+    for oi, nj in groups.values():
+        _pair_group(old, new, oi, nj, pair_of_new, used_old)
+    pairs = [(old[pair_of_new[j]] if j in pair_of_new else None, it, j + 1) for j, it in enumerate(new)]
+    pairs += [(it, None, i + 1) for i, it in enumerate(old) if i not in used_old]
     return pairs
 
 
@@ -123,10 +153,10 @@ def report(old_path, new_path):
     for sid in list(dict.fromkeys(list(sn) + list(so))):
         title = (sn.get(sid) or so.get(sid))["title"]
         if sid not in so:
-            lines.append(f"- {SIGN['added']} раздел «{title}»: {len(sn[sid]['items'])} поз.")
+            lines.append(f"- ➕ Новый раздел «{title}»: {len(sn[sid]['items'])} поз.")
             continue
         if sid not in sn:
-            lines.append(f"- {SIGN['removed']} раздел «{title}» (было {len(so[sid]['items'])} поз.)")
+            lines.append(f"- ➖ Пропал раздел «{title}» (было {len(so[sid]['items'])} поз.)")
             continue
         for a, b, pos in match_items(so[sid]["items"], sn[sid]["items"]):
             if a is None:
