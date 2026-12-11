@@ -6,9 +6,8 @@ platform: unknown
 login: none               # каталог и цены видны без входа; после входа — Recommended For You, Daily Bundles, таинственные коробки
 account: FB2              # для персональных разделов; пока снимаем без входа
 browser: chrome           # Claude in Chrome + Surfshark
-countries: [UA, US]      # всё через Surfshark (docs/capture-procedure.md)
+countries: [US]          # UA закрыт: 403 и напрямую, и через Surfshark Kyiv (11.12.2026)
 currency_by: ip           # цены «9,99 $» без кода валюты, выбора страны нет
 status: active
 in_test: true
 blockers: []
-# UA напрямую — 403; через Surfshark Kyiv — проверить при первом прогоне 11.12
