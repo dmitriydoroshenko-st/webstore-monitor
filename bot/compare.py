@@ -183,6 +183,45 @@ def shops():
     return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "registry" / "shops").glob("*.yaml"))]
 
 
+GAME_SUMMARY = "## Что изменилось"
+GAME_DETAILS = "## Подробно (вывод compare.py)"
+
+
+def screens_md(snap_dir, rel_from):
+    """Ссылки на скриншоты снимка (папка screens/), относительно папки отчёта."""
+    sc = snap_dir / "screens"
+    if not sc.is_dir():
+        return ["_скриншотов нет_"]
+    return [f"![{f.stem}]({Path(*['..'] * len(rel_from.relative_to(ROOT).parts)) / f.relative_to(ROOT)})".replace("\\", "/")
+            for f in sorted(sc.glob("*.png"))]
+
+
+def save_game_reports(raw, day, names):
+    """Для каждой игры с изменениями за день — reports/<день>/<игра>.md (раздел «Что изменилось»
+    пишет Claude, вырезки офферов кладёт в reports/<день>/<игра>/; повторный запуск его не трогает)."""
+    by_game = {}
+    for slug, c, date, text, changed in raw:
+        if date and date[:10] == day and changed:
+            by_game.setdefault(slug, []).append((c, date, text))
+    out_dir = REPORTS / day
+    for slug, rows in by_game.items():
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / slug).mkdir(exist_ok=True)
+        path = out_dir / f"{slug}.md"
+        d = day.split("-")
+        game = names.get(slug, slug)
+        if path.exists():
+            print(f"Уже есть, не трогаю: {path.relative_to(ROOT)}")
+            continue
+        else:
+            head = "\n".join([f"# {game} — изменения {d[2]}.{d[1]}.{d[0]}", "",
+                              f"Общий отчёт дня — [`reports/{day}.md`](../{day}.md).", "", GAME_SUMMARY, "",
+                              "<!-- Пишет Claude: по каждому изменению — строка текста и картинка из ./" + slug + "/ "
+                              "(вырезка карточки оффера «стало», при наличии — «было»: скриншоты снимков — snapshots/<игра>/<страна>/<дата>/screens/). Подробный вывод compare.py сюда не копировать — он в общем отчёте дня. -->", ""])
+        path.write_text(head.rstrip() + "\n", encoding="utf-8")  # без «Подробно»: оно только в общем отчёте дня
+        print(f"Сохранено: {path.relative_to(ROOT)}")
+
+
 def save(results):
     dates = [r[2] for r in results if r[2]]
     if not dates:
@@ -190,6 +229,7 @@ def save(results):
         return
     day = max(dates)[:10]
     names = {s["slug"]: s["game"] for s in shops()}
+    raw = results
     results = [(names.get(r[0], r[0]),) + tuple(r[1:]) for r in results]
     today = [r for r in results if r[2] and r[2][:10] == day]
     changed = [f"{r[0]} ({r[1]})" for r in today if r[4]]
@@ -205,7 +245,7 @@ def save(results):
     path = REPORTS / f"{day}.md"
     summary_auto = ["## Итог", "",
                     "<!-- Пишет Claude после чтения раздела «Подробно»: что реально изменилось по каждой игре "
-                    "и стране, что — шум метода. Затем строка в reports/history/<игра>.md. -->", "",
+                    "и стране, что — шум метода. Затем отчёт по игре reports/<дата>/<игра>.md (с картинками) и строка в reports/history/<игра>.md. -->", "",
                     f"- Есть изменения: {', '.join(changed) or '—'}",
                     f"- Без изменений: {', '.join(same) or '—'}"]
     if first:
@@ -221,6 +261,7 @@ def save(results):
     path.write_text(head + "\n\n" + DETAILS + "\n\n" + body.replace("\n### ", "\n#### ").replace("### ", "#### ", 1) + "\n",
                     encoding="utf-8")
     print(f"Сохранено: {path.relative_to(ROOT)}")
+    save_game_reports(raw, day, names)
 
 
 def main(args):
