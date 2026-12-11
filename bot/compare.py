@@ -205,8 +205,9 @@ def save_game_reports(raw, day, names):
         (src / "images").mkdir(parents=True, exist_ok=True)
         game = names.get(slug, slug)
         head = "\n".join([f"# {game} — изменения {d[2]}.{d[1]}.{d[0]}", "",
-                          "Общий отчёт дня — `summary.md` в папке дня.", "", GAME_SUMMARY, "",
-                          "<!-- Пишет Claude: по каждому изменению — текст (цены обеих стран) и картинка из подпапки images/ "
+                          GAME_SUMMARY, "",
+                          "<!-- Пишет Claude по правилам docs/report-rules.md (только то, что видно на странице; без аккаунтов, VPN, метода и догадок). "
+                          "По каждому изменению — текст (цены обеих стран) и картинка из подпапки images/ "
                           "(чёткая вырезка карточки «стало», при наличии — «было»; скриншоты снимков — snapshots/<игра>/<страна>/<дата>/screens/). "
                           "Подробный вывод compare.py сюда не копировать — он в summary.md. -->", ""])
         path.write_text(head.rstrip() + "\n", encoding="utf-8")
