@@ -14,7 +14,7 @@
 --save пишет дневной отчёт reports/<дата последнего снимка>/summary.md: раздел «Итог» (заготовка — его
 дописывает человек/Claude: что реально изменилось, что шум) и «Подробно» (вывод этого скрипта).
 Если файл уже есть, «Итог» сохраняется, а «Подробно» перезаписывается.
-По каждой игре с изменениями — заготовка reports/<дата>/<игра>/_src/report.md (отчёт с картинками).
+По каждой игре с изменениями — заготовка reports/<дата>/<игра>/report.md (отчёт с картинками; готовый HTML — в «Reports for review/»).
 """
 import json
 import re
@@ -188,16 +188,16 @@ GAME_SUMMARY = "## Что изменилось"
 
 
 def save_game_reports(raw, day, names):
-    """Для каждой игры с изменениями за день — заготовка reports/<день>/<игра>/_src/report.md.
-    Раздел «Что изменилось» и вырезки карточек (в ту же папку _src/) делает Claude; потом
-    bot/render_report.py собирает reports/<день>/<игра>/<игра>_<день>.html. Готовую заготовку не трогает."""
+    """Для каждой игры с изменениями за день — заготовка reports/<день>/<игра>/report.md.
+    Раздел «Что изменилось» и вырезки карточек (в ту же папку) делает Claude; потом
+    bot/render_report.py собирает готовый HTML для людей в «Reports for review/<день>/<Игра> <ДД.ММ.ГГГГ>.html». Готовую заготовку не трогает."""
     by_game = {}
     for slug, c, date, text, changed in raw:
         if date and date[:10] == day and changed:
             by_game.setdefault(slug, []).append(c)
     d = day.split("-")
     for slug in by_game:
-        src = REPORTS / day / slug / "_src"
+        src = REPORTS / day / slug
         path = src / "report.md"
         if path.exists():
             print(f"Уже есть, не трогаю: {path.relative_to(ROOT)}")
@@ -206,7 +206,7 @@ def save_game_reports(raw, day, names):
         game = names.get(slug, slug)
         head = "\n".join([f"# {game} — изменения {d[2]}.{d[1]}.{d[0]}", "",
                           "Общий отчёт дня — `summary.md` в папке дня.", "", GAME_SUMMARY, "",
-                          "<!-- Пишет Claude: по каждому изменению — текст (цены обеих стран) и картинка из этой папки _src/ "
+                          "<!-- Пишет Claude: по каждому изменению — текст (цены обеих стран) и картинка из этой папки "
                           "(чёткая вырезка карточки «стало», при наличии — «было»; скриншоты снимков — snapshots/<игра>/<страна>/<дата>/screens/). "
                           "Подробный вывод compare.py сюда не копировать — он в summary.md. -->", ""])
         path.write_text(head.rstrip() + "\n", encoding="utf-8")

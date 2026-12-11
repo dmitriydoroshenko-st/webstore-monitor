@@ -1,7 +1,8 @@
-"""Собирает из отчёта по игре reports/<дата>/<игра>/_src/report.md самодостаточный HTML с картинками внутри.
+"""Собирает из отчёта по игре reports/<дата>/<игра>/report.md самодостаточный HTML с картинками внутри
+и кладёт его в папку для людей: «Reports for review/<дата>/<Игра> <ДД.ММ.ГГГГ>.html» (только готовые отчёты по играм).
 
-  python3 bot/render_report.py 2026-12-11      # все игры дня → reports/2026-12-11/<игра>/<игра>_2026-12-11.html
-  python3 bot/render_report.py reports/2026-12-11/huuuge/_src/report.md
+  python3 bot/render_report.py 2026-12-11      # все игры дня
+  python3 bot/render_report.py reports/2026-12-11/huuuge/report.md
 
 HTML — окончательный вид отчёта: открывается двойным щелчком, можно переслать одним файлом.
 """
@@ -13,6 +14,7 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
+VIEW = ROOT / "Reports for review"  # папка для людей: только готовые HTML-отчёты по играм
 CSS = ("body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#222}"
        "img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin:6px 0 18px}h1{font-size:24px}"
        "h2{margin-top:32px;border-bottom:1px solid #eee}h3{margin-top:28px}code{background:#f4f4f4;padding:1px 4px}")
@@ -30,8 +32,15 @@ def render(md_path: Path) -> Path:
 
     md = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", embed, md)
     title = md.lstrip().split("\n", 1)[0].lstrip("# ").strip()
-    game_dir = md_path.parent.parent
-    out = game_dir / f"{game_dir.name}_{game_dir.parent.name}.html"
+    slug, day = md_path.parent.name, md_path.parent.parent.name
+    name = slug
+    card = ROOT / "registry" / "shops" / f"{slug}.yaml"
+    if card.exists():
+        m = re.search(r"^game:\s*(.+)$", card.read_text(encoding="utf-8"), re.M)
+        name = m.group(1).strip() if m else slug
+    y, mo, d = day.split("-")
+    out = VIEW / day / f"{name} {d}.{mo}.{y}.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f'<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><title>{title}</title>'
                    f"<style>{CSS}</style><body>{markdown.markdown(md)}</body></html>", encoding="utf-8")
     return out
@@ -40,7 +49,7 @@ def render(md_path: Path) -> Path:
 def main(args):
     for a in args:
         p = Path(a)
-        paths = [p] if p.suffix == ".md" else sorted((ROOT / "reports" / a).glob("*/_src/report.md"))
+        paths = [p] if p.suffix == ".md" else sorted((ROOT / "reports" / a).glob("*/report.md"))
         for m in paths:
             print(f"Сохранено: {render(m.resolve()).relative_to(ROOT)}")
 
