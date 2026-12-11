@@ -1,7 +1,7 @@
-"""Собирает из отчёта по игре reports/<дата>/<игра>.md самодостаточный HTML с картинками внутри.
+"""Собирает из отчёта по игре reports/<дата>/<игра>/_src/report.md самодостаточный HTML с картинками внутри.
 
-  python3 bot/render_report.py reports/2026-12-11/huuuge.md      # → reports/2026-12-11/huuuge.html
-  python3 bot/render_report.py 2026-12-11                         # все отчёты по играм за день
+  python3 bot/render_report.py 2026-12-11      # все игры дня → reports/2026-12-11/<игра>/<игра>_2026-12-11.html
+  python3 bot/render_report.py reports/2026-12-11/huuuge/_src/report.md
 
 HTML — окончательный вид отчёта: открывается двойным щелчком, можно переслать одним файлом.
 """
@@ -30,7 +30,8 @@ def render(md_path: Path) -> Path:
 
     md = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", embed, md)
     title = md.lstrip().split("\n", 1)[0].lstrip("# ").strip()
-    out = md_path.with_suffix(".html")
+    game_dir = md_path.parent.parent
+    out = game_dir / f"{game_dir.name}_{game_dir.parent.name}.html"
     out.write_text(f'<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><title>{title}</title>'
                    f"<style>{CSS}</style><body>{markdown.markdown(md)}</body></html>", encoding="utf-8")
     return out
@@ -39,7 +40,7 @@ def render(md_path: Path) -> Path:
 def main(args):
     for a in args:
         p = Path(a)
-        paths = [p] if p.suffix == ".md" else sorted((ROOT / "reports" / a).glob("*.md"))
+        paths = [p] if p.suffix == ".md" else sorted((ROOT / "reports" / a).glob("*/_src/report.md"))
         for m in paths:
             print(f"Сохранено: {render(m.resolve()).relative_to(ROOT)}")
 
