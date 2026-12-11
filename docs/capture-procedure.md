@@ -23,7 +23,7 @@
    4а. **скриншоты разделов** → `screens/01_<раздел>.png`, `02_…`: прокрутить каждый раздел в кадр (карусели — пролистать),
        `screenshot` **в полном размере** (`scale` не задавать — уменьшенные кадры для отчёта не годятся) с `save_to_disk`, файл скопировать в `/mnt/user-data/outputs/` и перенести в папку снимка `device_commit_files`;
    5. открыть `extra_pages` из карточки, если они есть;
-   6. собрать `catalog.json` по `bot/snapshot-format.md`; в `meta`: `country`, `currency`, `vpn: "Surfshark <город>"`, `method`;
+   6. собрать `catalog.json` по `docs/snapshot-format.md`; в `meta`: `country`, `currency`, `vpn: "Surfshark <город>"`, `method`;
    7. сохранить в `snapshots/<игра>/<страна>/<ГГГГ-ММ-ДД>/`; закрыть вкладку.
    **Ничего не нажимать**, кроме навигации: «Claim», «Buy», подарки и покупки — нельзя (`do_not_click` в карточке).
 4. Следующая страна — шаг 1.

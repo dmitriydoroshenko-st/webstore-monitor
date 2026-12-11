@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сравнение двух снимков вебшопа в едином формате (bot/snapshot-format.md) и отчёт по-русски.
+"""Сравнение двух снимков вебшопа в едином формате (docs/snapshot-format.md) и отчёт по-русски.
 
 Снимки лежат так: snapshots/<игра>/<страна>/<дата>/catalog.json
 Сравниваются два последних снимка одной игры и одной страны.
@@ -31,7 +31,7 @@ SNAP = ROOT / "snapshots"
 REPORTS = ROOT / "reports"
 DETAILS = "## Подробно (вывод compare.py)"
 
-# Названия полей позиции — общие для всех игр (см. bot/snapshot-format.md).
+# Названия полей позиции — общие для всех игр (см. docs/snapshot-format.md).
 FIELDS = {
     "name": "название", "label": "ярлык", "amount": "количество", "unit": "ед.", "old_amount": "было без бонуса",
     "bonus": "бонус", "price": "цена", "old_price": "старая цена", "discount": "скидка", "contents": "состав",

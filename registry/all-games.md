@@ -1,10 +1,10 @@
 # Статус реестра 144 игр
 
-Реестр — Claude Sheet (ссылка в CLAUDE.md) и копия `data/webshops.csv`. Тестовый набор — `registry/shops/`.
+Реестр — Claude Sheet (ссылка в CLAUDE.md) и копия `registry/all-games.csv`. Шопы, которые снимает бот, — `registry/shops/`.
 
 ## Статус реестра (07.12.2026)
 
-Адреса топ-20 проверены вручную (Дмитрий открывал в Chrome, итог в Sheet и `data/webshops.csv`, колонка «Адрес вебшопа»).
+Адреса топ-20 проверены вручную (Дмитрий открывал в Chrome, итог в Sheet и `registry/all-games.csv`, колонка «Адрес вебшопа»).
 - **Подтверждено (8 + WSOP):** Coin Master — shop.coinmaster.com; Match Masters — matchmasters.com;
   Board Kings (и WSOP, Pirate Kings) — shop.playtika.com; Monopoly Bingo — monopolybingogame.com/en-us/catalog/main;
   Yahtzee — playyahtzee.com; Hidden City и Sherlock — store.g5.com; Huuuge — webstore.huuugecasino.com/vip.
